@@ -1,9 +1,6 @@
-import { test } from '@playwright/test';
-import { WebTablesPage } from '../com.demoqa.pages/WebTablesPage.ts';
+import { test } from '../page-fixtures';
 
-test('Permite introducir datos en tablas dinamicas', async ({ page }) => {
-    const webTablesPage = new WebTablesPage(page);
-
+test('Permite introducir datos en tablas dinamicas', async ({ webTablesPage }) => {
     await webTablesPage.navigate();
 
     await webTablesPage.addNewUser({

@@ -15,7 +15,7 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
  */
 export default defineConfig({ 
   expect: {
-    timeout: 60000, // Ahora todas las aserciones expect() esperarán hasta 10s por defecto
+    timeout: 10000, // Ahora todas las aserciones expect() esperarán hasta 10s por defecto
   },
   testDir: './tests',
   fullyParallel: true,
@@ -29,14 +29,15 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    trace: 'retain-on-failure', // antes: 'on-first-retry'
+    screenshot: 'only-on-failure', // nuevo
+    video: 'retain-on-failure', // nuevo
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL no se usa en este proyecto: se prueban varios sitios
     // (SauceDemo, the-internet, demoqa) y baseURL admite una sola URL.
     // Las URLs de cada sitio están en config/urls.ts.
     // baseURL: 'https://www.saucedemo.com',
-
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
   },
 
   /* Configure projects for major browsers */

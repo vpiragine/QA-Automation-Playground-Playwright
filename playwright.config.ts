@@ -26,7 +26,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: process.env.CI ? [['github'], ['html']] : 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     trace: 'retain-on-failure', // antes: 'on-first-retry'
@@ -90,7 +90,7 @@ export default defineConfig({
       dependencies: ['setup'],
       timeout: 60000,
       // comportamiento responsive: solo se corren en los proyectos desktop
-      testIgnore: [/widgets\.spec\.ts/, /api\.spec\.ts/],
+      testIgnore: [/com\.herokuapp\.tests\//, /com\.demoqa\.tests\//,/api\.spec\.ts/],
     },
     {
       name: 'Mobile Safari',
@@ -101,7 +101,7 @@ export default defineConfig({
       dependencies: ['setup'],
       timeout: 60000,
       // comportamiento responsive: solo se corren en los proyectos desktop
-      testIgnore: [/widgets\.spec\.ts/, /api\.spec\.ts/],
+      testIgnore: [/com\.herokuapp\.tests\//, /com\.demoqa\.tests\//,/api\.spec\.ts/],
     },
 
     {

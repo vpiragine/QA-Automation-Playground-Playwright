@@ -1,0 +1,43 @@
+name: Playwright Tests
+on:
+    pull_request:
+        branches: [ main ]
+    push:
+        branches: [ main ]
+    workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
+              with:
+                node-version: lts/*
+            - name: Instalar dependencias
+              run: npm ci
+            - name: Instalar Chromium
+              run: npx playwright install --with-deps chromium
+            - name: Ejecutar tests (chromium + api)
+              run: npx playwright test --project=chromium --project=api
+              env:
+                SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
+                SAUCEDEMO_LOCKED_USERNAME: ${{ secrets.SAUCEDEMO_LOCKED_USERNAME }}
+                SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
+            - name: Subir informe HTML
+              uses: actions/upload-artifact@v5
+              if: ${{ !cancelled() }}
+              with:
+                name: playwright-report
+                path: playwright-report/
+                retention-days: 14
+            - name: Subir capturas base de Linux
+              uses: actions/upload-artifact@v5
+              if: ${{ failure() }}
+              with:
+                name: linux-snapshots
+                path: tests/**/*-linux.png
+                if-no-files-found: ignore
+                retention-days: 7
